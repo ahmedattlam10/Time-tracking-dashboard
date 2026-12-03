@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Time tracking dashboard</title>
+  </head>
+  <body>
+    <main>
+      <div>
+        <div>
+          <img src="./images/image-jeremy.png" alt="" />
+          <h1>Report for <span>Jeremy Robson</span></h1>
+        </div>
+        <fieldset>
+          <legend class="sr-only">Select time period</legend>
+
+          <input id="daily" type="radio" name="timeframe" value="daily" />
+          <label for="daily">Daily</label>
+          <input
+            id="weekly"
+            type="radio"
+            name="timeframe"
+            value="weekly"
+            checked
+          />
+          <label for="weekly">Weekly</label>
+          <input id="monthly" type="radio" name="timeframe" value="monthly" />
+          <label for="monthly">Monthly</label>
+        </fieldset>
+      </div>
+
+      <section>
+        <div>
+          <div>
+            <h2>Work</h2>
+            <img src="./images/icon-ellipsis.svg" alt="" />
+          </div>
+          <div>
+            <time datetime="PT32H">32hrs</time>
+            <p><span>Last Week</span> - <time datetime="PT36H">36hrs</time></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <div>
+            <h2>Play</h2>
+            <img src="./images/icon-ellipsis.svg" alt="" />
+          </div>
+          <div>
+            <time datetime="PT10H">10hrs</time>
+            <p><span>Last Week</span> - <time datetime="PT8H">8hrs</time></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <div>
+            <h2>Study</h2>
+            <img src="./images/icon-ellipsis.svg" alt="" />
+          </div>
+          <div>
+            <time datetime="PT4H">4hrs</time>
+            <p><span>Last Week</span> - <time datetime="PT7H">7hrs</time></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <div>
+            <h2>Exercise</h2>
+            <img src="./images/icon-ellipsis.svg" alt="" />
+          </div>
+          <div>
+            <time datetime="PT4H">4hrs</time>
+            <p><span>Last Week</span> - <time datetime="PT5H">5hrs</time></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <div>
+            <h2>Social</h2>
+            <img src="./images/icon-ellipsis.svg" alt="" />
+          </div>
+          <div>
+            <time datetime="PT5H">5hrs</time>
+            <p><span>Last Week</span> - <time datetime="PT10H">10hrs</time></p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div>
+          <div>
+            <h2>Self Care</h2>
+            <img src="./images/icon-ellipsis.svg" alt="" />
+          </div>
+          <div>
+            <time datetime="PT2H">2hrs</time>
+            <p><span>Last Week</span> - <time datetime="PT2H">2hrs</time></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
