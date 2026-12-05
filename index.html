@@ -10,108 +10,182 @@
       sizes="32x32"
       href="./images/favicon-32x32.png"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
 
     <title>Frontend Mentor | Time tracking dashboard</title>
   </head>
-  <body>
-    <main>
-      <div>
-        <div>
-          <img src="./images/image-jeremy.png" alt="" />
-          <h1>Report for <span>Jeremy Robson</span></h1>
+  <body
+    class="bg-navy-950-clr px-6 py-20 font-rubik md:px-16 md:py-40 lg:px-24 lg:py-60"
+  >
+    <main
+      class="grid gap-6 md:grid-cols-3 md:grid-rows-3 lg:grid-cols-[minmax(0,1.1fr)_repeat(3,minmax(0,1fr))] lg:grid-rows-2"
+    >
+      <div
+        class="rounded-2xl bg-navy-900-clr md:col-span-3 lg:col-span-1 lg:row-span-2"
+      >
+        <div
+          class="flex items-center gap-6 rounded-2xl bg-purple-600-clr p-8 lg:flex-col lg:items-start lg:gap-10"
+        >
+          <img
+            src="./images/image-jeremy.png"
+            alt=""
+            class="h-16 w-16 rounded-[50%] border-3 border-white"
+          />
+          <h1 class="text-sm text-navy-200-clr lg:mb-10">
+            Report for
+            <span class="block text-2xl font-light text-white lg:text-[2.5rem]"
+              >Jeremy Robson</span
+            >
+          </h1>
         </div>
-        <fieldset>
+        <fieldset
+          class="flex justify-between px-6 py-6 text-lg text-purple-500-clr md:justify-center md:gap-14 lg:flex-col lg:gap-4"
+        >
           <legend class="sr-only">Select time period</legend>
 
-          <input id="daily" type="radio" name="timeframe" value="daily" />
-          <label for="daily">Daily</label>
+          <input
+            id="daily"
+            type="radio"
+            name="timeframe"
+            value="daily"
+            class="peer/1st sr-only"
+          />
+          <label
+            for="daily"
+            class="cursor-pointer duration-300 ease-in-out peer-checked/1st:text-white hover:text-white"
+            >Daily</label
+          >
           <input
             id="weekly"
             type="radio"
             name="timeframe"
             value="weekly"
             checked
+            class="peer/2nd sr-only"
           />
-          <label for="weekly">Weekly</label>
-          <input id="monthly" type="radio" name="timeframe" value="monthly" />
-          <label for="monthly">Monthly</label>
+          <label
+            for="weekly"
+            class="cursor-pointer duration-300 ease-in-out peer-checked/2nd:text-white hover:text-white"
+            >Weekly</label
+          >
+          <input
+            id="monthly"
+            type="radio"
+            name="timeframe"
+            value="monthly"
+            class="peer/3rd sr-only"
+          />
+          <label
+            for="monthly"
+            class="cursor-pointer duration-300 ease-in-out peer-checked/3rd:text-white hover:text-white"
+            >Monthly</label
+          >
         </fieldset>
       </div>
 
-      <section>
-        <div>
-          <div>
-            <h2>Work</h2>
+      <section
+        class="activity-card bg-orange-work-clr bg-[url(./images/icon-work.svg)]"
+      >
+        <div class="activity-content">
+          <div class="activity-header">
+            <h2 class="section-title">Work</h2>
             <img src="./images/icon-ellipsis.svg" alt="" />
           </div>
-          <div>
-            <time datetime="PT32H">32hrs</time>
-            <p><span>Last Week</span> - <time datetime="PT36H">36hrs</time></p>
+          <div class="activity-info">
+            <time datetime="PT32H" class="current-hours">32hrs</time>
+            <p class="previous-info">
+              <span>Last Week</span> - <time datetime="PT36H">36hrs</time>
+            </p>
           </div>
         </div>
       </section>
 
-      <section>
-        <div>
-          <div>
-            <h2>Play</h2>
+      <section
+        class="activity-card bg-blue-play-clr bg-[url(./images/icon-play.svg)]"
+      >
+        <div class="activity-content">
+          <div class="activity-header">
+            <h2 class="section-title">Play</h2>
             <img src="./images/icon-ellipsis.svg" alt="" />
           </div>
-          <div>
-            <time datetime="PT10H">10hrs</time>
-            <p><span>Last Week</span> - <time datetime="PT8H">8hrs</time></p>
+          <div class="activity-info">
+            <time datetime="PT10H" class="current-hours">10hrs</time>
+            <p class="previous-info">
+              <span>Last Week</span> - <time datetime="PT8H">8hrs</time>
+            </p>
           </div>
         </div>
       </section>
 
-      <section>
-        <div>
-          <div>
-            <h2>Study</h2>
+      <section
+        class="activity-card bg-pink-study-clr bg-[url(./images/icon-study.svg)]"
+      >
+        <div class="activity-content">
+          <div class="activity-header">
+            <h2 class="section-title">Study</h2>
             <img src="./images/icon-ellipsis.svg" alt="" />
           </div>
-          <div>
-            <time datetime="PT4H">4hrs</time>
-            <p><span>Last Week</span> - <time datetime="PT7H">7hrs</time></p>
+          <div class="activity-info">
+            <time datetime="PT4H" class="current-hours">4hrs</time>
+            <p class="previous-info">
+              <span>Last Week</span> - <time datetime="PT7H">7hrs</time>
+            </p>
           </div>
         </div>
       </section>
 
-      <section>
-        <div>
-          <div>
-            <h2>Exercise</h2>
+      <section
+        class="activity-card bg-green-exercise-clr bg-[url(./images/icon-exercise.svg)]"
+      >
+        <div class="activity-content">
+          <div class="activity-header">
+            <h2 class="section-title">Exercise</h2>
             <img src="./images/icon-ellipsis.svg" alt="" />
           </div>
-          <div>
-            <time datetime="PT4H">4hrs</time>
-            <p><span>Last Week</span> - <time datetime="PT5H">5hrs</time></p>
+          <div class="activity-info">
+            <time datetime="PT4H" class="current-hours">4hrs</time>
+            <p class="previous-info">
+              <span>Last Week</span> - <time datetime="PT5H">5hrs</time>
+            </p>
           </div>
         </div>
       </section>
 
-      <section>
-        <div>
-          <div>
-            <h2>Social</h2>
+      <section
+        class="activity-card bg-purple-social-clr bg-[url(./images/icon-social.svg)]"
+      >
+        <div class="activity-content">
+          <div class="activity-header">
+            <h2 class="section-title">Social</h2>
             <img src="./images/icon-ellipsis.svg" alt="" />
           </div>
-          <div>
-            <time datetime="PT5H">5hrs</time>
-            <p><span>Last Week</span> - <time datetime="PT10H">10hrs</time></p>
+          <div class="activity-info">
+            <time datetime="PT5H" class="current-hours">5hrs</time>
+            <p class="previous-info">
+              <span>Last Week</span> - <time datetime="PT10H">10hrs</time>
+            </p>
           </div>
         </div>
       </section>
 
-      <section>
-        <div>
-          <div>
-            <h2>Self Care</h2>
+      <section
+        class="activity-card bg-yellow-self-care-clr bg-[url(./images/icon-self-care.svg)]"
+      >
+        <div class="activity-content">
+          <div class="activity-header">
+            <h2 class="section-title">Self Care</h2>
             <img src="./images/icon-ellipsis.svg" alt="" />
           </div>
-          <div>
-            <time datetime="PT2H">2hrs</time>
-            <p><span>Last Week</span> - <time datetime="PT2H">2hrs</time></p>
+          <div class="activity-info">
+            <time datetime="PT2H" class="current-hours">2hrs</time>
+            <p class="previous-info">
+              <span>Last Week</span> - <time datetime="PT2H">2hrs</time>
+            </p>
           </div>
         </div>
       </section>
