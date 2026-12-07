@@ -1,5 +1,23 @@
 import "./style.css";
 
+const previousPeriodLabels = {
+  daily: "Yesterday",
+  weekly: "Last Week",
+  monthly: "Last Month",
+};
+
+const activities = await getData();
+
+const dashboard = document.querySelector("main");
+const errorMessage = document.querySelector("#error-message");
+const checkedInput = document.querySelector('[name="timeframe"]:checked');
+const selectionArr = Array.from(
+  document.querySelectorAll('[name="timeframe"]'),
+);
+const activitiesInfoArr = Array.from(
+  document.querySelectorAll(".activity-info"),
+);
+
 async function getData() {
   try {
     const response = await fetch("./data.json");
@@ -13,41 +31,38 @@ async function getData() {
   }
 }
 
-let activities = await getData();
+function updateTimeElement(element, hours) {
+  element.textContent = hours + (hours === 1 ? "hr" : "hrs");
+  element.setAttribute("datetime", `PT${hours}H`);
+}
 
-const selectionArr = Array.from(
-  document.querySelectorAll('[name="timeframe"]'),
-);
-const activitiesInfoArr = Array.from(
-  document.querySelectorAll(".activity-info"),
-);
+function changeActivityInfo(element, selectedActivity, inputValue) {
+  const currentHoursEl = element.querySelector(".current-hours");
+  const previousHoursEl = element.querySelector(".previous-info time");
+  const currentHours = selectedActivity.current;
+  const previousHours = selectedActivity.previous;
+
+  updateTimeElement(currentHoursEl, currentHours);
+  updateTimeElement(previousHoursEl, previousHours);
+  element.querySelector(".previous-info span").textContent =
+    previousPeriodLabels[inputValue];
+}
+
+function updateDashboard(timeframe) {
+  const selectedActivities = activities.map((e) => e.timeframes[timeframe]);
+  activitiesInfoArr.forEach((activityInfo, index) => {
+    changeActivityInfo(activityInfo, selectedActivities[index], timeframe);
+  });
+}
 
 if (Array.isArray(activities)) {
+  updateDashboard(checkedInput.value);
   selectionArr.forEach((input) => {
     input.addEventListener("change", () => {
-      const selectedActivities = activities.map(
-        (e) => e.timeframes[input.value],
-      );
-      activitiesInfoArr.forEach((activityInfo, index) => {
-        activityInfo.querySelector(".current-hours").textContent =
-          selectedActivities[index].current +
-          (selectedActivities[index].current === 1 ? "hr" : "hrs");
-        activityInfo
-          .querySelector(".current-hours")
-          .setAttribute("datetime", `PT${selectedActivities[index].current}H`);
-        activityInfo.querySelector(".previous-info time").textContent =
-          selectedActivities[index].previous +
-          (selectedActivities[index].previous === 1 ? "hr" : "hrs");
-        activityInfo
-          .querySelector(".previous-info time")
-          .setAttribute("datetime", `PT${selectedActivities[index].previous}H`);
-        activityInfo.querySelector(".previous-info span").textContent =
-          input.value === "daily"
-            ? "Yesterday"
-            : input.value === "monthly"
-              ? "Last Month"
-              : "Last Week";
-      });
+      updateDashboard(input.value);
     });
   });
+} else {
+  dashboard.hidden = true;
+  errorMessage.hidden = false;
 }
