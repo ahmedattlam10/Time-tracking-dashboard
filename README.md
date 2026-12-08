@@ -16,7 +16,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [view solution](https://your-solution-url.com)
+- Solution URL: [view solution](https://github.com/ahmedattlam10/Time-tracking-dashboard)
 - Live Site URL: [view live demo](https://time-tracking-dashboard-delta-five.vercel.app/)
 
 ### Built with
