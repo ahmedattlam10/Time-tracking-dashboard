@@ -21,7 +21,7 @@ const activitiesInfoArr = Array.from(
 
 async function getData() {
   try {
-    const response = await fetch("/data.json");
+    const response = await fetch("./data.json");
     if (!response.ok) {
       throw new Error(`HTTP Error: ${response.status}`);
     }
