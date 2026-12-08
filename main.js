@@ -11,6 +11,7 @@ const activities = await getData();
 const dashboard = document.querySelector("main");
 const errorMessage = document.querySelector("#error-message");
 const checkedInput = document.querySelector('[name="timeframe"]:checked');
+const dashboardStatus = document.querySelector("#dashboard-status");
 const selectionArr = Array.from(
   document.querySelectorAll('[name="timeframe"]'),
 );
@@ -53,6 +54,7 @@ function updateDashboard(timeframe) {
   activitiesInfoArr.forEach((activityInfo, index) => {
     changeActivityInfo(activityInfo, selectedActivities[index], timeframe);
   });
+  dashboardStatus.textContent = `Now displaying ${timeframe} activity data.`;
 }
 
 if (Array.isArray(activities)) {
